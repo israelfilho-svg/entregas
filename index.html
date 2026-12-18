@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Entregas · Entrar</title>
+  <meta name="theme-color" content="#1d4ed8">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="icons/icon-192.png">
+  <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+  <link rel="stylesheet" href="css/app.css">
+</head>
+<body class="tela-login">
+  <main class="cartao-login">
+    <img src="icons/icon-192.png" alt="" width="64" height="64" class="logo">
+    <h1>Entregas</h1>
+    <p class="leve">Vendas · Motoboys · Gerencial</p>
+
+    <form id="form-login" class="form" autocomplete="on">
+      <label>Código
+        <input name="codigo" id="login-id" autocapitalize="characters" autocomplete="username"
+               placeholder="Ex.: VEN001, MOT002, GER001" required>
+      </label>
+      <label>Senha
+        <input name="senha" type="password" autocomplete="current-password" required>
+      </label>
+      <p class="erro-form" id="erro-login" hidden></p>
+      <button class="btn grande" type="submit">Entrar</button>
+    </form>
+
+    <button class="btn-texto" data-instalar hidden>Instalar app neste aparelho</button>
+    <p class="leve pequeno">Esqueceu a senha? Peça ao gerente para gerar uma nova.</p>
+  </main>
+
+  <script src="js/config.js"></script>
+  <script src="js/core/ui.js"></script>
+  <script src="js/core/api.js"></script>
+  <script src="js/core/pwa.js"></script>
+  <script src="js/core/modulo.js"></script>
+  <script>
+    (function () {
+      var s = Api.Sessao.obter();
+      if (s) return location.replace(Modulo.PAGINA_DO_PERFIL[s.usuario.perfil]);
+
+      var motivo = new URLSearchParams(location.search).get('motivo');
+      var erro = document.getElementById('erro-login');
+      if (motivo) { erro.textContent = motivo; erro.hidden = false; }
+
+      var ultimo = localStorage.getItem('entregas.ultimoCodigo');
+      if (ultimo) document.getElementById('login-id').value = ultimo;
+
+      var form = document.getElementById('form-login');
+      form.addEventListener('submit', function (e) {
+        e.preventDefault();
+        erro.hidden = true;
+        var id = form.codigo.value.trim().toUpperCase();
+        UI.ocupado(form.querySelector('[type=submit]'),
+          Api.chamar('login', { id: id, senha: form.senha.value, dispositivo: navigator.userAgent })
+            .then(function (r) {
+              localStorage.setItem('entregas.ultimoCodigo', id);
+              Api.Sessao.salvar({ token: r.token, expira_em: r.expira_em, usuario: r.usuario });
+              location.replace(Modulo.PAGINA_DO_PERFIL[r.usuario.perfil]);
+            })
+            .catch(function (err) {
+              erro.textContent = err.message;
+              erro.hidden = false;
+              form.senha.value = '';
+              form.senha.focus();
+            }));
+      });
+      if (ultimo) form.senha.focus();
+    })();
+  </script>
+</body>
+</html>

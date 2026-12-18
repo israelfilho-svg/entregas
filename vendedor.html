@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Entregas · Vendas</title>
+  <meta name="theme-color" content="#1d4ed8">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="icons/icon-192.png">
+  <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+  <link rel="stylesheet" href="css/app.css">
+</head>
+<body data-modulo="vendedor" data-perfis="vendedor,gerente,supervisor">
+  <main class="conteudo">
+    <section class="painel">
+      <h1 id="saudacao">Vendas</h1>
+      <p class="leve">Aqui você vai lançar pedidos de entrega, acompanhar cada um e avisar o cliente pelo WhatsApp.</p>
+      <div class="em-breve">
+        <strong>Chega na etapa 2:</strong>
+        <ul>
+          <li>Novo pedido (cliente, endereço, produtos, pagamento)</li>
+          <li>Acompanhamento: na fila, aceito, em rota, entregue</li>
+          <li>Aviso ao cliente pelo WhatsApp</li>
+          <li>Suas vendas do dia e do mês</li>
+        </ul>
+      </div>
+    </section>
+  </main>
+
+  <script src="js/config.js"></script>
+  <script src="js/core/ui.js"></script>
+  <script src="js/core/api.js"></script>
+  <script src="js/core/pwa.js"></script>
+  <script src="js/core/modulo.js"></script>
+  <script>
+    Modulo.iniciar(function (usuario) {
+      UI.$('#saudacao').textContent = 'Olá, ' + usuario.nome.split(' ')[0];
+    });
+  </script>
+</body>
+</html>

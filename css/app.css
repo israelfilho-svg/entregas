@@ -1,0 +1,188 @@
+/* =============================================
+   app.css — Estilos compartilhados dos 3 módulos
+   Celular primeiro; telas largas ganham mais espaço.
+   ============================================= */
+
+:root {
+  --primaria: #1d4ed8;
+  --primaria-escura: #1e40af;
+  --verde: #15803d;
+  --amarelo: #a16207;
+  --vermelho: #b91c1c;
+  --fundo: #f1f5f9;
+  --superficie: #ffffff;
+  --borda: #e2e8f0;
+  --texto: #0f172a;
+  --texto-leve: #64748b;
+  --raio: 10px;
+  --sombra: 0 1px 3px rgba(15, 23, 42, .08), 0 1px 2px rgba(15, 23, 42, .04);
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0;
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  font-size: 16px;
+  line-height: 1.45;
+  color: var(--texto);
+  background: var(--fundo);
+  min-height: 100vh;
+  padding-bottom: env(safe-area-inset-bottom);
+}
+h1, h2 { margin: 0 0 .25rem; line-height: 1.2; }
+h1 { font-size: 1.4rem; }
+h2 { font-size: 1.15rem; }
+p { margin: .25rem 0 .75rem; }
+[hidden] { display: none !important; }
+
+.leve { color: var(--texto-leve); }
+.pequeno { font-size: .85rem; }
+
+/* ── Botões ── */
+.btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: .4rem;
+  min-height: 44px; padding: 0 1.1rem;
+  border: 0; border-radius: var(--raio);
+  background: var(--primaria); color: #fff;
+  font: inherit; font-weight: 600; text-decoration: none;
+  cursor: pointer;
+}
+.btn:hover { background: var(--primaria-escura); }
+.btn:disabled { opacity: .6; cursor: progress; }
+.btn.grande { min-height: 52px; width: 100%; font-size: 1.05rem; }
+.btn.secundario { background: #e0e7ff; color: var(--primaria-escura); }
+.btn.perigo { background: var(--vermelho); }
+.btn-texto {
+  min-height: 44px; padding: 0 .6rem;
+  background: none; border: 0; color: var(--primaria);
+  font: inherit; font-weight: 600; cursor: pointer;
+}
+.btn-texto.perigo-texto { color: var(--vermelho); }
+:focus-visible { outline: 3px solid #93c5fd; outline-offset: 2px; }
+
+/* ── Formulários ── */
+.form { display: flex; flex-direction: column; gap: .85rem; }
+.form label { display: flex; flex-direction: column; gap: .3rem; font-weight: 600; font-size: .9rem; }
+input, select, textarea {
+  font: inherit; font-weight: 400;
+  min-height: 46px; padding: .55rem .75rem;
+  border: 1px solid #cbd5e1; border-radius: 8px;
+  background: #fff; color: var(--texto); width: 100%;
+}
+input:focus, select:focus, textarea:focus { border-color: var(--primaria); outline: none; box-shadow: 0 0 0 3px #bfdbfe; }
+.erro-form { color: var(--vermelho); font-weight: 600; margin: 0; }
+label.check { flex-direction: row; align-items: center; gap: .5rem; font-weight: 400; }
+label.check input { width: 20px; min-height: 20px; }
+
+/* ── Login ── */
+.tela-login { display: grid; place-items: center; padding: 1.25rem; background: linear-gradient(160deg, #1d4ed8 0%, #1e3a8a 100%); }
+.cartao-login {
+  width: 100%; max-width: 380px;
+  background: var(--superficie); border-radius: 16px; padding: 2rem 1.5rem;
+  box-shadow: 0 20px 40px rgba(0,0,0,.25);
+  text-align: center;
+}
+.cartao-login .logo { border-radius: 14px; margin-bottom: .5rem; }
+.cartao-login .form { text-align: left; margin: 1.25rem 0 .75rem; }
+
+/* ── Cabeçalho dos módulos ── */
+.cabecalho {
+  position: sticky; top: 0; z-index: 10;
+  display: flex; align-items: center; gap: .75rem; flex-wrap: wrap;
+  padding: .5rem 1rem; padding-top: max(.5rem, env(safe-area-inset-top));
+  background: var(--superficie); border-bottom: 1px solid var(--borda); box-shadow: var(--sombra);
+}
+.marca { display: flex; align-items: center; gap: .5rem; font-weight: 700; }
+.marca img { border-radius: 6px; }
+.abas-modulo { display: flex; gap: .25rem; }
+.abas-modulo a {
+  padding: .45rem .8rem; border-radius: 999px;
+  color: var(--texto-leve); text-decoration: none; font-weight: 600;
+}
+.abas-modulo a[aria-current] { background: #e0e7ff; color: var(--primaria-escura); }
+.usuario { margin-left: auto; display: flex; align-items: center; gap: .25rem; }
+.btn-usuario {
+  display: flex; flex-direction: column; align-items: flex-end;
+  background: none; border: 0; padding: .3rem .5rem; border-radius: 8px;
+  font: inherit; cursor: pointer; color: var(--texto); min-height: 44px;
+}
+.btn-usuario:hover { background: var(--fundo); }
+.btn-usuario .nome { font-weight: 600; }
+.btn-usuario .detalhe { font-size: .78rem; color: var(--texto-leve); }
+
+/* ── Conteúdo ── */
+.conteudo { max-width: 1100px; margin: 0 auto; padding: 1rem; display: flex; flex-direction: column; gap: 1rem; }
+.painel { background: var(--superficie); border-radius: var(--raio); padding: 1.1rem; box-shadow: var(--sombra); }
+.titulo-acao { display: flex; justify-content: space-between; align-items: flex-start; gap: 1rem; flex-wrap: wrap; margin-bottom: .75rem; }
+.em-breve { background: #f8fafc; border: 1px dashed #cbd5e1; border-radius: var(--raio); padding: .9rem 1rem; }
+.em-breve ul { margin: .4rem 0 0; padding-left: 1.2rem; }
+.painel.em-breve { box-shadow: none; }
+
+.filtros { display: flex; gap: .5rem; flex-wrap: wrap; margin-bottom: .75rem; }
+.filtros input[type=search] { flex: 1 1 220px; width: auto; }
+.filtros select { flex: 0 1 200px; width: auto; }
+
+/* ── Tabela ── */
+.tabela-rolagem { overflow-x: auto; }
+.tabela { width: 100%; border-collapse: collapse; font-size: .92rem; }
+.tabela th { text-align: left; font-size: .78rem; text-transform: uppercase; letter-spacing: .03em; color: var(--texto-leve); padding: .5rem; border-bottom: 1px solid var(--borda); }
+.tabela td { padding: .55rem .5rem; border-bottom: 1px solid var(--borda); vertical-align: middle; }
+.tabela tr.inativo td { color: var(--texto-leve); }
+.acoes-linha { text-align: right; white-space: nowrap; }
+
+/* No celular a tabela vira cartões */
+@media (max-width: 640px) {
+  .tabela thead { display: none; }
+  .tabela, .tabela tbody { display: block; width: 100%; }
+  .tabela tr {
+    display: flex; flex-wrap: wrap; align-items: center; gap: .1rem .6rem;
+    border: 1px solid var(--borda); border-radius: var(--raio); margin-bottom: .5rem; padding: .5rem .75rem;
+  }
+  .tabela td { display: block; border: 0; padding: 0; color: var(--texto-leve); font-size: .88rem; }
+  .tabela td:nth-child(1), .tabela td:nth-child(2) { color: var(--texto); font-size: 1rem; }
+  .tabela td:nth-child(2) { flex: 1 1 auto; }
+  .tabela td:nth-child(3) { flex-basis: 100%; height: 0; overflow: hidden; } /* quebra de linha */
+  .tabela td:nth-child(3) + td::before { content: attr(data-perfil); }
+  .tabela td[colspan] { flex-basis: 100%; height: auto; }
+  .acoes-linha { margin-left: auto; }
+  .acoes-linha .btn-texto { min-height: 36px; }
+  .abas-modulo { order: 3; width: 100%; }
+  .btn-usuario .nome { max-width: 9rem; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+}
+
+.selo {
+  display: inline-block; padding: .1rem .5rem; border-radius: 999px;
+  font-size: .75rem; font-weight: 600; background: #e2e8f0; color: #334155;
+}
+.selo.ok { background: #dcfce7; color: var(--verde); }
+.selo.aviso-selo { background: #fef9c3; color: var(--amarelo); }
+
+/* ── Diálogos ── */
+.dialogo {
+  width: min(440px, calc(100vw - 2rem)); max-height: calc(100vh - 2rem);
+  border: 0; border-radius: 14px; padding: 1.3rem;
+  box-shadow: 0 25px 50px rgba(0,0,0,.3);
+}
+.dialogo::backdrop { background: rgba(15, 23, 42, .55); }
+.acoes { display: flex; justify-content: flex-end; gap: .5rem; flex-wrap: wrap; margin-top: .5rem; }
+.acoes.coluna { flex-direction: column; align-items: stretch; }
+.acoes.espalhadas { justify-content: space-between; border-top: 1px solid var(--borda); padding-top: .5rem; }
+.credencial {
+  display: grid; grid-template-columns: auto 1fr; gap: .4rem 1rem; align-items: baseline;
+  background: var(--fundo); border-radius: var(--raio); padding: .9rem 1rem; margin: .5rem 0;
+}
+.credencial span { color: var(--texto-leve); font-size: .85rem; }
+.credencial strong { font-size: 1.3rem; letter-spacing: .05em; font-variant-numeric: tabular-nums; }
+
+/* ── Aviso flutuante ── */
+.aviso {
+  position: fixed; left: 50%; bottom: calc(1rem + env(safe-area-inset-bottom));
+  transform: translate(-50%, 150%); transition: transform .25s;
+  max-width: calc(100vw - 2rem); padding: .75rem 1.1rem; border-radius: var(--raio);
+  background: #0f172a; color: #fff; font-weight: 600; z-index: 100;
+  box-shadow: 0 10px 25px rgba(0,0,0,.25);
+}
+.aviso.visivel { transform: translate(-50%, 0); }
+.aviso.erro { background: var(--vermelho); }
+.aviso.sucesso { background: var(--verde); }

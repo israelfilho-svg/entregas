@@ -1,0 +1,7 @@
+// =============================================
+// Modelo do backend/Config.gs
+// Copie para backend/Config.gs e preencha com o ID da planilha
+// (o trecho entre /d/ e /edit no link da planilha).
+// =============================================
+
+var SPREADSHEET_ID = 'ID_DA_PLANILHA_AQUI';

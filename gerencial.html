@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Entregas · Gerencial</title>
+  <meta name="theme-color" content="#1d4ed8">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="icons/icon-192.png">
+  <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+  <link rel="stylesheet" href="css/app.css">
+</head>
+<body data-modulo="gerencial" data-perfis="gerente,supervisor">
+  <main class="conteudo">
+    <section class="painel">
+      <div class="titulo-acao">
+        <div>
+          <h1>Equipe</h1>
+          <p class="leve" id="escopo"></p>
+        </div>
+        <button class="btn" id="btn-novo">+ Novo usuário</button>
+      </div>
+
+      <div class="filtros">
+        <input type="search" id="busca" placeholder="Buscar por nome ou código" aria-label="Buscar">
+        <select id="filtro-perfil" aria-label="Perfil">
+          <option value="">Todos os perfis</option>
+          <option value="vendedor">Vendedores</option>
+          <option value="motoboy">Motoboys</option>
+          <option value="gerente">Gerentes</option>
+          <option value="supervisor">Supervisores</option>
+        </select>
+        <label class="check"><input type="checkbox" id="filtro-inativos"> Mostrar desativados</label>
+      </div>
+
+      <div class="tabela-rolagem">
+        <table class="tabela">
+          <thead><tr><th>Código</th><th>Nome</th><th>Perfil</th><th>Filial</th><th>Telefone</th><th>Situação</th><th></th></tr></thead>
+          <tbody id="lista-usuarios"><tr><td colspan="7" class="leve">Carregando…</td></tr></tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="painel em-breve">
+      <strong>Próximas etapas do gerencial:</strong>
+      <ul>
+        <li>Etapa 2: fila de pedidos da filial em tempo quase real</li>
+        <li>Etapa 3: acerto de caixa por rota</li>
+        <li>Etapa 4: mapa ao vivo dos motoboys</li>
+        <li>Etapa 5: relatórios e estatísticas</li>
+      </ul>
+    </section>
+  </main>
+
+  <script src="js/config.js"></script>
+  <script src="js/core/ui.js"></script>
+  <script src="js/core/api.js"></script>
+  <script src="js/core/pwa.js"></script>
+  <script src="js/core/modulo.js"></script>
+  <script src="js/gerencial/usuarios.js"></script>
+</body>
+</html>

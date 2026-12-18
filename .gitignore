@@ -1,0 +1,23 @@
+.DS_Store
+Thumbs.db
+*.log
+pixel-agents/
+html copy/
+
+# Backend: ID da planilha desta instalação (modelo em backend/Config.example.gs.txt)
+backend/Config.gs
+
+# Ligação local do clasp com o projeto do Apps Script
+.clasp.json
+.clasprc.json
+
+# Arquivos internos de ferramentas
+.claude/
+.superpowers/
+
+# Código antigo: fica só neste computador (e no repositório privado antigo).
+# Tem a URL da implantação antiga e não deve ir para o repositório público.
+legado/
+
+# Configuração do editor
+.vscode/
