@@ -21,3 +21,6 @@ legado/
 
 # Configuração do editor
 .vscode/
+
+# Anotações de andamento (só local)
+ANDAMENTO.md
